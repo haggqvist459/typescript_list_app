@@ -3,6 +3,10 @@ import { v4 as uuidv4 } from 'uuid'
 import { VISIBILITY_FILTERS, ListState, VisibilityFilterData } from '@/utils'
 
 
+type ReorderItemPayload = {
+  draggedItemId: string
+  targetItemId: string
+}
 
 const initialState: ListState = {
   title: 'A Simple List',
@@ -39,9 +43,22 @@ const listSlice = createSlice({
     },
     setVisibilityFilter: (state, action: PayloadAction<VisibilityFilterData>) => {
       state.visibilityFilter = action.payload;
+    },
+    reorderItem: (state, action: PayloadAction<ReorderItemPayload>) => {
+      const { draggedItemId, targetItemId } = action.payload
+
+      if (draggedItemId === targetItemId) {
+        return
+      }
+
+      const draggedItemIndex = state.items.findIndex(item => item.id === draggedItemId)
+      const targetItemIndex = state.items.findIndex(item => item.id === targetItemId)
+      
+      const [draggedItem] = state.items.splice(draggedItemIndex, 1)
+      state.items.splice(targetItemIndex, 0, draggedItem)
     }
   }
 })
 
-export const { addItem, toggleCompletion, deleteItem, clearList, updateTitle, setVisibilityFilter } = listSlice.actions;
+export const { addItem, toggleCompletion, deleteItem, clearList, updateTitle, setVisibilityFilter, reorderItem } = listSlice.actions;
 export default listSlice.reducer;
