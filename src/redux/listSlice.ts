@@ -1,12 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { v4 as uuidv4 } from 'uuid'
-import { VISIBILITY_FILTERS, ListState, VisibilityFilterData } from '@/utils'
+import { VISIBILITY_FILTERS } from '@/shared/constants'
+import { VisibilityFilterData } from '@/shared/types'
+import { ListState, ReorderItemPayload } from './types'
 
 
-type ReorderItemPayload = {
-  draggedItemId: string
-  targetItemId: string
-}
 
 const initialState: ListState = {
   title: 'A Simple List',

@@ -1,5 +1,5 @@
-import { THEME_MAP, setTheme } from "@/utils";
-import { Close } from "@/components";
+import { Close } from "@/components"
+import { THEMES, useTheme } from "@/contexts/ThemeContext"
 
 type Props = {
   isOpen: boolean
@@ -7,11 +7,7 @@ type Props = {
 }
 
 const Settings = ({ isOpen, handleClose }: Props) => {
-
-  const handleThemeSelect = (theme: keyof typeof THEME_MAP) => {
-    setTheme(theme)
-    handleClose();
-  };
+  const { setTheme } = useTheme()
 
   return (
     <div
@@ -30,17 +26,13 @@ const Settings = ({ isOpen, handleClose }: Props) => {
           </div>
         </div>
         <div className="mb-4 grid grid-cols-2 gap-2 w-full">
-          {Object.keys(THEME_MAP).map((themeName) => (
+          {THEMES.map(item => (
             <button
-              key={themeName}
-              onClick={() => handleThemeSelect(themeName as keyof typeof THEME_MAP)}
-              className=" py-2 w-full rounded font-medium"
-              style={{
-                backgroundColor: THEME_MAP[themeName as keyof typeof THEME_MAP].primary,
-                color: THEME_MAP[themeName as keyof typeof THEME_MAP].tertiary
-              }}
-            >
-              {themeName}
+              key={item}
+              className="py-2 w-full rounded font-medium bg-primary text-tertiary"
+              onClick={() => setTheme(item)}
+              >
+            {item}
             </button>
           ))}
         </div>
@@ -49,4 +41,4 @@ const Settings = ({ isOpen, handleClose }: Props) => {
   )
 }
 
-export default Settings;
+export default Settings

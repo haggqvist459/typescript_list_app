@@ -1,11 +1,12 @@
-import { useAppDispatch, setVisibilityFilter, useAppSelector, selectVisibilityFilter } from '@/redux';
-import { VISIBILITY_FILTERS, VisibilityFilterData } from "@/utils";
+import { useAppDispatch, setVisibilityFilter, useAppSelector, selectVisibilityFilter } from '@/redux'
+import { VISIBILITY_FILTERS } from '@/shared/constants'
+import { VisibilityFilterData } from '@/shared/types'
 
 
 const VisibilityFilters = () => {
 
-  const dispatch = useAppDispatch();
-  const activeFilter = useAppSelector(selectVisibilityFilter);
+  const dispatch = useAppDispatch()
+  const activeFilter = useAppSelector(selectVisibilityFilter)
 
   return (
     <div className="flex justify-between mx-5 my-2">
@@ -21,4 +22,4 @@ const VisibilityFilters = () => {
   )
 }
 
-export default VisibilityFilters;
+export default VisibilityFilters

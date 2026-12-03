@@ -1,7 +1,8 @@
-import { useAppSelector, selectItems, useAppDispatch, toggleCompletion, deleteItem, selectVisibilityFilter, reorderItem } from '@/redux'
-import { ListItemData } from '@/utils'
-import { ListItem } from '@/components'
 import { DragEvent } from 'react'
+import { useAppSelector, selectItems, useAppDispatch, toggleCompletion, deleteItem, selectVisibilityFilter, reorderItem } from '@/redux'
+import { ListItemData } from '@/shared/types'
+import { ListItem } from '@/components'
+
 
 const List = () => {
 

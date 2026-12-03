@@ -1,44 +1,44 @@
 import { useState, useRef } from 'react'
-import { CheckboxIcon, TrashcanIcon } from "@/components";
-import { VISIBILITY_FILTERS } from '@/utils';
+import { CheckboxIcon, TrashcanIcon } from "@/components"
+import { VISIBILITY_FILTERS } from '@/shared/constants'
 
 type Props = {
   text: string,
   completed: boolean,
   onDelete: () => void,
   onToggle: () => void,
-  activeFilter: (typeof VISIBILITY_FILTERS)[keyof typeof VISIBILITY_FILTERS];
+  activeFilter: (typeof VISIBILITY_FILTERS)[keyof typeof VISIBILITY_FILTERS]
 }
 
 const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) => {
 
   const [showDelete, setShowDelete] = useState(false)
-  const [isSliding, setIsSliding] = useState(false);
+  const [isSliding, setIsSliding] = useState(false)
 
-  const touchStartX = useRef(0);
+  const touchStartX = useRef(0)
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
+    touchStartX.current = e.touches[0].clientX
+  }
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current
 
     // Trigger show if swiped left more than 30px
-    if (deltaX < -30) setShowDelete(true);
+    if (deltaX < -30) setShowDelete(true)
     // Optional: hide if swiped right
-    if (deltaX > 30) setShowDelete(false);
-  };
+    if (deltaX > 30) setShowDelete(false)
+  }
 
   const handleToggle = () => {
-    setIsSliding(true);
+    setIsSliding(true)
 
     // wait for animation to complete before toggling state
     setTimeout(() => {
-      setIsSliding(false);
-      onToggle();
-    }, 300); // match your transition duration
-  };
+      setIsSliding(false)
+      onToggle()
+    }, 300) // match your transition duration
+  }
 
   return (
     <div
@@ -68,4 +68,4 @@ const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) 
   )
 }
 
-export default ListItem;
+export default ListItem
