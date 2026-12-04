@@ -25,6 +25,14 @@ export const loadFromLocalStorage = <T>(key: LocalStorageKey): T | null => {
   }
 }
 
+export const deleteFromLocalStorage = (key: LocalStorageKey): void => {
+  try {
+    localStorage.removeItem(key)
+  } catch (error) {
+    throw new Error(`Failed to delete key "${key}" from localStorage. Cause: ${error}`)
+  }
+}
+
 // const loadFromLocalStorage = <StoredValue>(
 //   key: LocalStorageKey,
 //   isStoredValue: (storedValue: unknown) => storedValue is StoredValue,

@@ -1,20 +1,35 @@
-import { useState, useRef } from 'react';
-import { useAppDispatch, useAppSelector, updateTitle, selectTitle, clearList } from '@/redux';
-import { TrashcanHeaderIcon, Modal } from '@/components';
+import { useState, useRef, useEffect } from 'react'
+import { useAppDispatch, clearList } from '@/redux'
+import { TrashcanHeaderIcon, Modal } from '@/components'
+import { useLanguage } from '@/contexts/LanguageContext'
+import { translateText } from '@/i18n/translation'
+import { deleteFromLocalStorage, loadFromLocalStorage, saveToLocalStorage } from '@/shared/localStorage'
+import { LOCALSTORAGE_KEYS } from '@/shared/constants'
 
 const Header = () => {
-  const title = useAppSelector(selectTitle);
-  
-  const dispatch = useAppDispatch();
 
-  const [newTitle, setNewTitle] = useState('');
-  const [editing, setEditing] = useState(false);
+  const { language } = useLanguage()
+  const dispatch = useAppDispatch()
+
+  const [title, setTitle] = useState('')
+  const [newTitle, setNewTitle] = useState('')
+  const [editing, setEditing] = useState(false)
   const [pressedLongEnough, setPressedLongEnough] = useState(false)
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(false)
 
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
- 
+
+  useEffect(() => {
+    const storedTitle = loadFromLocalStorage<string>(LOCALSTORAGE_KEYS.TITLE)
+    if (typeof storedTitle === 'string') {
+      console.log('storedTitle: ', storedTitle)
+      setTitle(storedTitle)
+      return
+    }
+
+    setTitle(translateText('header', 'defaultTitle', language))
+  }, [language])
 
   // Functions for long press on title
   const handleLongPressStart = () => {
@@ -45,14 +60,19 @@ const Header = () => {
     setNewTitle(e.target.value)
   }
 
-  // update redux + simple validation
   const handleBlur = () => {
-    const trimmed = newTitle.trim();
-    if (trimmed.length > 0) {
-      dispatch(updateTitle(trimmed));
+    const trimmed = newTitle.trim()
+
+    if (trimmed === '') {
+      deleteFromLocalStorage(LOCALSTORAGE_KEYS.TITLE)
+      setTitle(translateText('header', 'defaultTitle', language))
+    } else {
+      setTitle(trimmed)
+      saveToLocalStorage(LOCALSTORAGE_KEYS.TITLE, trimmed)
     }
-    setEditing(false);
-  };
+
+    setEditing(false)
+  }
 
   const onTrashConfirm = () => {
     dispatch(clearList())
@@ -77,7 +97,7 @@ const Header = () => {
             onBlur={handleBlur}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
-                e.currentTarget.blur();
+                e.currentTarget.blur()
               }
             }}
             autoFocus
@@ -92,17 +112,17 @@ const Header = () => {
       <div onClick={() => setShowModal(true)}>
         <TrashcanHeaderIcon />
       </div>
-      <Modal 
+      <Modal
         isOpen={showModal}
         onCancel={() => setShowModal(false)}
         onConfirm={() => onTrashConfirm()}
-        title='Clear the list'
-        description='Do you want to delete the entire list? This action can not be undone.'
+        title={translateText('header', 'modalTitle', language)}
+        description={translateText('header', 'modalDescription', language)}
       />
     </header>
   )
 }
 
-export default Header;
+export default Header
 
 

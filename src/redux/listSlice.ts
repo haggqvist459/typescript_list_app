@@ -1,13 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { v4 as uuidv4 } from 'uuid'
-import { VISIBILITY_FILTERS } from '@/shared/constants'
+import { LOCALSTORAGE_KEYS, VISIBILITY_FILTERS } from '@/shared/constants'
 import { VisibilityFilterData } from '@/shared/types'
 import { ListState, ReorderItemPayload } from './types'
+import { loadFromLocalStorage } from '@/shared/localStorage'
 
 
-
-const initialState: ListState = {
-  title: 'A Simple List',
+const initialState: ListState = loadFromLocalStorage<ListState>(LOCALSTORAGE_KEYS.GROCERY_LIST) ?? {
   visibilityFilter: VISIBILITY_FILTERS.UNMARKED,
   items: []
 }
@@ -33,14 +32,10 @@ const listSlice = createSlice({
       state.items = state.items.filter(item => item.id !== action.payload)
     },
     clearList: (state) => {
-      state.items = [];
-    },
-    updateTitle: (state, action: PayloadAction<string>) => {
-      const trimmed = action.payload.trim().slice(0, 18)
-      state.title = trimmed;
+      state.items = []
     },
     setVisibilityFilter: (state, action: PayloadAction<VisibilityFilterData>) => {
-      state.visibilityFilter = action.payload;
+      state.visibilityFilter = action.payload
     },
     reorderItem: (state, action: PayloadAction<ReorderItemPayload>) => {
       const { draggedItemId, targetItemId } = action.payload
@@ -51,12 +46,12 @@ const listSlice = createSlice({
 
       const draggedItemIndex = state.items.findIndex(item => item.id === draggedItemId)
       const targetItemIndex = state.items.findIndex(item => item.id === targetItemId)
-      
+
       const [draggedItem] = state.items.splice(draggedItemIndex, 1)
       state.items.splice(targetItemIndex, 0, draggedItem)
     }
   }
 })
 
-export const { addItem, toggleCompletion, deleteItem, clearList, updateTitle, setVisibilityFilter, reorderItem } = listSlice.actions;
-export default listSlice.reducer;
+export const { addItem, toggleCompletion, deleteItem, clearList, setVisibilityFilter, reorderItem } = listSlice.actions
+export default listSlice.reducer

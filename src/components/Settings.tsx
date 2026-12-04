@@ -1,6 +1,7 @@
 import { Close } from "@/components"
-import { useLanguage, LANGUAGES } from "@/contexts/LanguageContext"
+import { useLanguage, LANGUAGES, Language } from "@/contexts/LanguageContext"
 import { Theme, THEMES, useTheme } from "@/contexts/ThemeContext"
+import { translateText } from "@/i18n/translation"
 
 type Props = {
   isOpen: boolean
@@ -16,8 +17,9 @@ const Settings = ({ isOpen, handleClose }: Props) => {
     handleClose()
   }
 
-  const handleLanguageSelect = () => {
-
+  const handleLanguageSelect = (language: Language) => {
+    setLanguage(language)
+    handleClose()
   }
 
   return (
@@ -31,7 +33,7 @@ const Settings = ({ isOpen, handleClose }: Props) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between">
-          <h2 className="text-lg font-bold mb-4">Select Theme</h2>
+          <h2 className="text-lg font-bold mb-4">{translateText('settings', 'selectTheme', language)}</h2>
           <div onClick={handleClose}>
             <Close />
           </div>
@@ -41,36 +43,33 @@ const Settings = ({ isOpen, handleClose }: Props) => {
             className="py-2 w-full rounded font-medium bg-azureish-white text-tertiary"
             onClick={() => handleThemeSelect(THEMES[0])}
           >
-            Azureish White
+            {translateText('settings', 'azureishWhite', language)}
           </button>
           <button
             className="py-2 w-full rounded font-medium bg-mint text-tertiary"
             onClick={() => handleThemeSelect(THEMES[1])}
           >
-            Mint
+            {translateText('settings', 'mint', language)}
           </button>
           <button
             className="py-2 w-full rounded font-medium bg-bubblegum text-tertiary"
             onClick={() => handleThemeSelect(THEMES[2])}
           >
-            Bubblegum
+            {translateText('settings', 'bubblegum', language)}
           </button>
           <button
             className="py-2 w-full rounded font-medium bg-lemon-yellow text-tertiary"
             onClick={() => handleThemeSelect(THEMES[3])}
           >
-            Lemon Yellow
+            {translateText('settings', 'lemonYellow', language)}
           </button>
         </div>
-        <h2 className="text-lg font-bold mb-4">Select Language</h2>
+        <h2 className="text-lg font-bold mb-4">{translateText('settings', 'selectLanguage', language)}</h2>
         <div className="mb-4 grid grid-cols-2 gap-2 w-full">
           {Object.values(LANGUAGES).map(({ code, label }) => (
             <button
               key={code}
-              onClick={() => {
-                setLanguage(code)
-                handleClose()
-              }}
+              onClick={() => handleLanguageSelect(code)}
               className={`py-2 font-light text-primary-text ${language === code ? 'font-normal underline decoration-1' : ''}`}
             >
               {label}

@@ -1,3 +1,5 @@
+import { useLanguage } from '@/contexts/LanguageContext'
+import { translateText } from '@/i18n/translation'
 import { useAppDispatch, setVisibilityFilter, useAppSelector, selectVisibilityFilter } from '@/redux'
 import { VISIBILITY_FILTERS } from '@/shared/constants'
 import { VisibilityFilterData } from '@/shared/types'
@@ -5,6 +7,7 @@ import { VisibilityFilterData } from '@/shared/types'
 
 const VisibilityFilters = () => {
 
+  const { language } = useLanguage()
   const dispatch = useAppDispatch()
   const activeFilter = useAppSelector(selectVisibilityFilter)
 
@@ -14,8 +17,9 @@ const VisibilityFilters = () => {
         <button
           key={filter}
           className={`menu-option ${filter === activeFilter ? 'underline inline-block' : ''}`}
-          onClick={() => dispatch(setVisibilityFilter(filter))}>
-          {filter}
+          onClick={() => dispatch(setVisibilityFilter(filter))}
+          >
+          {translateText('visibilityFilters', filter, language)}
         </button>
       ))}
     </div>

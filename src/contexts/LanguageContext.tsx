@@ -7,7 +7,7 @@ export const LANGUAGES = {
   sv: { code: 'sv', label: 'Svenska' }
 } as const
 
-type Language = keyof typeof LANGUAGES
+export type Language = keyof typeof LANGUAGES
 
 
 type LanguageContextType = {
