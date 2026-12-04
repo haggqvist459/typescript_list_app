@@ -3,6 +3,7 @@
 html,
 body {
   overflow-x: hidden;
+  background-color: var(--primary);
 }
 
 input,
@@ -26,25 +27,25 @@ textarea {
 
 [data-theme="mint"] {
   --primary: #AEDCAE;
-  --secondary: #77CAAC;
+  --secondary: #D8EBD6;
   --tertiary: var(--color-zinc-950);
 }
 
 [data-theme="bubblegum"] {
   --primary: #FFC1CC;
-  --secondary: #FF69B4;
+  --secondary: #FFE0E5;
   --tertiary: var(--color-zinc-950);
 }
 
 [data-theme="azureish-white"] {
   --primary: #DCE5FD;
-  --secondary: #F5F7FE;
+  --secondary: #E8EDFC;
   --tertiary: var(--color-zinc-950);
 }
 
 [data-theme="lemon-yellow"] {
   --primary: #FFFF99;
-  --secondary: #FFFFE2;
+  --secondary: #FFFFC2;
   --tertiary: var(--color-zinc-950);
 }
 

@@ -42,7 +42,7 @@ const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) 
 
   return (
     <div
-      className={`flex justify-between items-baseline my-1 py-1 transition-transform duration-300 ease-in-out ${isSliding
+      className={`flex bg-secondary rounded-xl items-center justify-between my-1 py-1 transition-transform duration-300 ease-in-out ${isSliding
           ? activeFilter === VISIBILITY_FILTERS.UNMARKED
             ? 'translate-x-full'
             : activeFilter === VISIBILITY_FILTERS.MARKED
