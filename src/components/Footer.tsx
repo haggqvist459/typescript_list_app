@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CogWheel, Settings } from "@/components"
 import { useLanguage } from '@/contexts/LanguageContext'
-import { translateText } from '@/i18n/translation'
+import { translateText } from '@/features/translation/translation'
 
 const Footer = () => {
 
@@ -9,7 +9,7 @@ const Footer = () => {
   const { language } = useLanguage()
 
   return (
-    <footer className='flex justify-center items-center h-10 relative'>
+    <footer className='flex justify-center items-center mt-2 relative'>
       <div className="absolute left-5" onClick={() => setShowSettings(true)}>
         <CogWheel />
       </div>

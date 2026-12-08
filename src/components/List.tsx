@@ -1,8 +1,7 @@
-import { DragEvent } from 'react'
-import { useAppSelector, selectItems, useAppDispatch, toggleCompletion, deleteItem, selectVisibilityFilter, reorderItem } from '@/redux'
+import { useAppSelector, selectItems, useAppDispatch, reorderItem, toggleCompletion, deleteItem, selectVisibilityFilter } from '@/redux'
 import { ListItemData } from '@/shared/types'
 import { ListItem } from '@/components'
-
+import { usePointerDragReorder } from '@/shared/hooks/usePointerDragReorder'
 
 const List = () => {
 
@@ -10,10 +9,9 @@ const List = () => {
   const activeFilter = useAppSelector(selectVisibilityFilter)
   const dispatch = useAppDispatch()
 
-  const handleItemDrop = (event: DragEvent<HTMLDivElement>, targetItemId: string) => {
-    const draggedItemId = event.dataTransfer.getData('itemId')
-    dispatch(reorderItem({ draggedItemId, targetItemId }))
-  }
+  const { activeDragItemId, dropTargetItemId, getDragHandleProps } = usePointerDragReorder({
+    onReorder: (draggedItemId, targetItemId) => dispatch(reorderItem({ draggedItemId, targetItemId })),
+  })
 
   return (
     <div
@@ -22,14 +20,8 @@ const List = () => {
       {items.map((item: ListItemData) => (
         <div
           key={item.id}
-          className='w-full'
-          draggable
-          onDragStart={event => { event.dataTransfer.setData('itemId', item.id) }}
-          onDragOver={event => {
-            event.preventDefault()
-            event.dataTransfer.dropEffect = 'move'
-          }}
-          onDrop={event => { handleItemDrop(event, item.id) }}
+          data-list-item-id={item.id}
+          className={`w-full my-1 ${item.id === activeDragItemId ? 'opacity-50' : ''} ${item.id === dropTargetItemId ? 'outline-tertiary outline-1 rounded-xl' : ''}`}
         >
           <ListItem
             text={item.text}
@@ -37,6 +29,7 @@ const List = () => {
             onToggle={() => dispatch(toggleCompletion(item.id))}
             onDelete={() => dispatch(deleteItem(item.id))}
             activeFilter={activeFilter}
+            dragHandleProps={getDragHandleProps(item.id)}
           />
         </div>
       ))}

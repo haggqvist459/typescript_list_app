@@ -1,7 +1,7 @@
 import { Close } from "@/components"
 import { useLanguage, LANGUAGES, Language } from "@/contexts/LanguageContext"
 import { Theme, THEMES, useTheme } from "@/contexts/ThemeContext"
-import { translateText } from "@/i18n/translation"
+import { translateText } from "@/features/translation/translation"
 
 type Props = {
   isOpen: boolean

@@ -2,8 +2,8 @@ import { useState, useRef, useEffect } from 'react'
 import { useAppDispatch, clearList } from '@/redux'
 import { TrashcanHeaderIcon, Modal } from '@/components'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { translateText } from '@/i18n/translation'
-import { deleteFromLocalStorage, loadFromLocalStorage, saveToLocalStorage } from '@/shared/localStorage'
+import { translateText } from '@/features/translation/translation'
+import { deleteFromLocalStorage, loadFromLocalStorage, saveToLocalStorage } from '@/api/localStorage'
 import { LOCALSTORAGE_KEYS } from '@/shared/constants'
 
 const Header = () => {

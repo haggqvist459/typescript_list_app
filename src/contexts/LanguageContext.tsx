@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from "react"
-import { loadFromLocalStorage, saveToLocalStorage } from "@/shared/localStorage"
+import { loadFromLocalStorage, saveToLocalStorage } from "@/api/localStorage"
 import { LOCALSTORAGE_KEYS } from "@/shared/constants"
 
 export const LANGUAGES = {

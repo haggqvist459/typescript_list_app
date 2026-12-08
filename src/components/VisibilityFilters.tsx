@@ -1,5 +1,5 @@
 import { useLanguage } from '@/contexts/LanguageContext'
-import { translateText } from '@/i18n/translation'
+import { translateText } from '@/features/translation/translation'
 import { useAppDispatch, setVisibilityFilter, useAppSelector, selectVisibilityFilter } from '@/redux'
 import { VISIBILITY_FILTERS } from '@/shared/constants'
 import { VisibilityFilterData } from '@/shared/types'

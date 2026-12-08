@@ -1,18 +1,23 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, type SyntheticEvent } from 'react'
 import { CheckboxIcon, TrashcanIcon } from "@/components"
 import { VISIBILITY_FILTERS } from '@/shared/constants'
+import type { DragHandleEventHandlers } from '@/shared/hooks/usePointerDragReorder'
+import Bars from './icons/Bars'
 
 type Props = {
   text: string,
   completed: boolean,
   onDelete: () => void,
   onToggle: () => void,
-  activeFilter: (typeof VISIBILITY_FILTERS)[keyof typeof VISIBILITY_FILTERS]
+  activeFilter: (typeof VISIBILITY_FILTERS)[keyof typeof VISIBILITY_FILTERS],
+  dragHandleProps: DragHandleEventHandlers
 }
 
-const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) => {
+const stopEventPropagation = (event: SyntheticEvent) => event.stopPropagation()
 
-  const [showDelete, setShowDelete] = useState(false)
+const ListItem = ({ text, completed, onDelete, onToggle, activeFilter, dragHandleProps }: Props) => {
+
+  const [showDelete, setShowDelete] = useState(true)
   const [isSliding, setIsSliding] = useState(false)
 
   const touchStartX = useRef(0)
@@ -42,13 +47,13 @@ const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) 
 
   return (
     <div
-      className={`flex bg-secondary rounded-xl items-center justify-between my-1 py-1 transition-transform duration-300 ease-in-out ${isSliding
-          ? activeFilter === VISIBILITY_FILTERS.UNMARKED
-            ? 'translate-x-full'
-            : activeFilter === VISIBILITY_FILTERS.MARKED
-              ? '-translate-x-full'
-              : ''
-          : 'translate-x-0'
+      className={`flex bg-secondary rounded-xl items-center justify-between transition-transform duration-300 ease-in-out ${isSliding
+        ? activeFilter === VISIBILITY_FILTERS.UNMARKED
+          ? 'translate-x-full'
+          : activeFilter === VISIBILITY_FILTERS.MARKED
+            ? '-translate-x-full'
+            : ''
+        : 'translate-x-0'
         }`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -57,14 +62,28 @@ const ListItem = ({ text, completed, onDelete, onToggle, activeFilter }: Props) 
         <CheckboxIcon completed={completed} />
         <span className={`item-text text-tertiary ${completed ? 'line-through' : ''}`}>{text}</span>
       </div>
+
+      <button
+        type='button'
+        aria-label={`Reorder ${text}`}
+        className='touch-none'
+        onTouchStart={stopEventPropagation}
+        onTouchEnd={stopEventPropagation}
+        {...dragHandleProps}
+      >
+        <Bars />
+      </button>
+
       <div
-        className={`py-1 transition-all duration-300 overflow-hidden ${showDelete ? 'w-8 opacity-100' : 'w-0 opacity-0'
+        className={`py-2 transition-all duration-300 overflow-hidden ${showDelete ? 'w-8 opacity-100' : 'w-0 opacity-0'
           }`}
         onClick={onDelete}
       >
-        <TrashcanIcon completed={completed} />
+        <div className="flex space-x-4">
+          <TrashcanIcon completed={completed} />
+        </div>
       </div>
-    </div>
+    </div >
   )
 }
 

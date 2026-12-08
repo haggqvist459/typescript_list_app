@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { LOCALSTORAGE_KEYS, VISIBILITY_FILTERS } from '@/shared/constants'
 import { VisibilityFilterData } from '@/shared/types'
 import { ListState, ReorderItemPayload } from './types'
-import { loadFromLocalStorage } from '@/shared/localStorage'
+import { loadFromLocalStorage } from '@/api/localStorage'
 
 
 const initialState: ListState = loadFromLocalStorage<ListState>(LOCALSTORAGE_KEYS.GROCERY_LIST) ?? {

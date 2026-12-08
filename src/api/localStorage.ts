@@ -1,4 +1,4 @@
-import { LOCALSTORAGE_KEYS } from "./constants"
+import { LOCALSTORAGE_KEYS } from "@/shared/constants"
 
 type LocalStorageKey = typeof LOCALSTORAGE_KEYS[keyof typeof LOCALSTORAGE_KEYS]
 

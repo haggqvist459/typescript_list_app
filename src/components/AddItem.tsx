@@ -18,7 +18,7 @@ const AddItem = () => {
 
   return (
     <div
-      className="flex flex-row mx-5 justify-between space-x-1 border-b-2 border-b-tertiary">
+      className="flex flex-row mx-5 mt-5 justify-between space-x-1 border-b-2 border-b-tertiary">
       <div>
         <input
           ref={inputRef}
