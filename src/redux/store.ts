@@ -1,7 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit"
-import listReducer from '@/redux/listSlice'
-import { saveToLocalStorage } from "@/api/localStorage"
-import { LOCALSTORAGE_KEYS } from "@/shared/constants"
+import listReducer from '@/features/list/listSlice'
+import { saveToLocalStorage, LOCALSTORAGE_KEYS } from "@/localStorage"
 
 
 export const store = configureStore({
@@ -10,7 +9,6 @@ export const store = configureStore({
   }
 })
 
-// Save to localStorage on any state change
 store.subscribe(() => { saveToLocalStorage(LOCALSTORAGE_KEYS.GROCERY_LIST, store.getState().list) })
 
 export type RootState = ReturnType<typeof store.getState>

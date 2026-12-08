@@ -1,5 +1,5 @@
-import { Header, Footer, AddItem, VisibilityFilters, List } from "@/components"
-
+import { List, AddItem, VisibilityFilters } from "./features/list/components"
+import { Header, Footer } from "./components/layout"
 
 const App = () => {
 

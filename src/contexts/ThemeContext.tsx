@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
-import { LOCALSTORAGE_KEYS } from "@/shared/constants"
-import { loadFromLocalStorage, saveToLocalStorage } from "@/api/localStorage"
+import { loadFromLocalStorage, saveToLocalStorage, LOCALSTORAGE_KEYS } from "@/localStorage"
 
 
 export const THEMES = ["azureish-white", "mint", "bubblegum", "lemon-yellow"] as const

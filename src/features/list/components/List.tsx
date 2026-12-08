@@ -1,7 +1,7 @@
 import { useAppSelector, selectItems, useAppDispatch, reorderItem, toggleCompletion, deleteItem, selectVisibilityFilter } from '@/redux'
-import { ListItemData } from '@/shared/types'
-import { ListItem } from '@/components'
-import { usePointerDragReorder } from '@/shared/hooks/usePointerDragReorder'
+import { ListItemData } from '@/features/list/types'
+import ListItem from './ListItem'
+import { usePointerDragReorder } from '@/hooks/usePointerDragReorder'
 
 const List = () => {
 

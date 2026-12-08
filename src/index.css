@@ -4,6 +4,7 @@ html,
 body {
   overflow-x: hidden;
   background-color: var(--primary);
+  overscroll-behavior: none;
 }
 
 input,
@@ -101,6 +102,10 @@ textarea {
 
   .item-text {
     @apply font-rubik text-lg xs:text-xl md:text-2xl font-medium text-tertiary
+  }
+
+  .button-click {
+    @apply transition-opacity duration-100 active:opacity-50
   }
 }
 

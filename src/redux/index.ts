@@ -1,5 +1,5 @@
 export * from './store';
-export * from './listSlice';
-export { default as listReducer } from './listSlice'
-export * from './listSelectors';
+export * from '../features/list/listSlice';
+export { default as listReducer } from '../features/list/listSlice'
+export * from '../features/list/listSelectors';
 export * from './hooks'

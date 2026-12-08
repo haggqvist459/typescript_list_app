@@ -1,8 +1,8 @@
 import { useLanguage } from '@/contexts/LanguageContext'
 import { translateText } from '@/features/translation/translation'
 import { useAppDispatch, setVisibilityFilter, useAppSelector, selectVisibilityFilter } from '@/redux'
-import { VISIBILITY_FILTERS } from '@/shared/constants'
-import { VisibilityFilterData } from '@/shared/types'
+import { VISIBILITY_FILTERS } from '../constants'
+import { VisibilityFilterData } from '@/features/list/types'
 
 
 const VisibilityFilters = () => {

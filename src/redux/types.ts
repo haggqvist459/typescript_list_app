@@ -1,4 +1,4 @@
-import { VisibilityFilterData, ListItemData } from "@/shared/types"
+import { VisibilityFilterData, ListItemData } from "@/features/list/types"
 
 export type ListState = {
   visibilityFilter: VisibilityFilterData

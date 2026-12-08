@@ -1,4 +1,4 @@
-import { Close } from "@/components"
+import { Close } from "@/components/icons"
 import { useLanguage, LANGUAGES, Language } from "@/contexts/LanguageContext"
 import { Theme, THEMES, useTheme } from "@/contexts/ThemeContext"
 import { translateText } from "@/features/translation/translation"

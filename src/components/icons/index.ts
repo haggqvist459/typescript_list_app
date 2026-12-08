@@ -1,6 +1,7 @@
-export { default as AddItemIcon } from './AddItemIcon';
-export { default as CheckboxIcon } from './CheckboxIcon';
-export { default as TrashcanIcon } from './TrashcanIcon';
-export { default as TrashcanHeaderIcon } from './TrashcanHeaderIcon';
+export { default as ListAdd } from './ListAdd'
+export { default as Bars } from './Bars'
+export { default as CheckCircleTernary } from './CheckCircleTernary'
+export { default as TrashTernary } from './TrashTernary'
+export { default as TrashFilled } from './TrashFilled'
 export { default as CogWheel } from './CogWheel'
-export { default as Close } from './Close';
+export { default as Close } from './Close'

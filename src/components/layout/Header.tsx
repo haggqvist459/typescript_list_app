@@ -1,10 +1,14 @@
 import { useState, useRef, useEffect } from 'react'
 import { useAppDispatch, clearList } from '@/redux'
-import { TrashcanHeaderIcon, Modal } from '@/components'
+import { deleteFromLocalStorage, loadFromLocalStorage, saveToLocalStorage, LOCALSTORAGE_KEYS } from '@/localStorage'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { TrashFilled } from '../icons'
+import { IconButton, Modal } from '../ui'
+
 import { translateText } from '@/features/translation/translation'
-import { deleteFromLocalStorage, loadFromLocalStorage, saveToLocalStorage } from '@/api/localStorage'
-import { LOCALSTORAGE_KEYS } from '@/shared/constants'
+
+
+
 
 const Header = () => {
 
@@ -109,9 +113,9 @@ const Header = () => {
         )}
 
       </div>
-      <div onClick={() => setShowModal(true)}>
-        <TrashcanHeaderIcon />
-      </div>
+      <IconButton onClick={() => setShowModal(true)}>
+        <TrashFilled size='size-7'/>
+      </IconButton>
       <Modal
         isOpen={showModal}
         onCancel={() => setShowModal(false)}

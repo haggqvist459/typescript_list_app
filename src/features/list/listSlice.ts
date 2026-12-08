@@ -1,9 +1,9 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { v4 as uuidv4 } from 'uuid'
-import { LOCALSTORAGE_KEYS, VISIBILITY_FILTERS } from '@/shared/constants'
-import { VisibilityFilterData } from '@/shared/types'
-import { ListState, ReorderItemPayload } from './types'
-import { loadFromLocalStorage } from '@/api/localStorage'
+import { VISIBILITY_FILTERS } from './constants'
+import { VisibilityFilterData } from '@/features/list/types'
+import { ListState, ReorderItemPayload } from '../../redux/types'
+import { loadFromLocalStorage, LOCALSTORAGE_KEYS } from '@/localStorage'
 
 
 const initialState: ListState = loadFromLocalStorage<ListState>(LOCALSTORAGE_KEYS.GROCERY_LIST) ?? {

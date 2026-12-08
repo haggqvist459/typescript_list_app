@@ -1,7 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit'
-import { RootState } from './store' 
-import { VISIBILITY_FILTERS } from '@/shared/constants'
-import { ListItemData } from '@/shared/types'
+import { RootState } from '@/redux/store' 
+import { VISIBILITY_FILTERS } from './constants'
+import { ListItemData } from '@/features/list/types'
 
 export const selectVisibilityFilter = (state: RootState) => state.list.visibilityFilter
 

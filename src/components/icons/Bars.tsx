@@ -1,5 +1,4 @@
 
-
 type Props = {
   size?: string,
   colour?: string
